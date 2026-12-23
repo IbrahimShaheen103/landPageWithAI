@@ -1,0 +1,4 @@
+# Allow crawling so social previews can fetch assets
+# Demo pages use meta robots noindex, nofollow
+User-agent: *
+Allow: /
