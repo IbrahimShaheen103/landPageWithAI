@@ -1,5 +1,11 @@
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
+import { Gap } from './components/Gap'
+import { Audience } from './components/Audience'
+import { Outcomes } from './components/Outcomes'
+import { TaglineReveal } from './components/TaglineReveal'
+import { HowItWorks } from './components/HowItWorks'
+import { Schedule } from './components/Schedule'
 import { interfaceLabels } from './content/workshop'
 
 function App() {
@@ -19,6 +25,12 @@ function App() {
       <Nav onReserve={handleReserve} />
       <main id="main-content" tabIndex={-1}>
         <Hero onReserve={handleReserve} />
+        <Gap />
+        <Audience />
+        <Outcomes />
+        <TaglineReveal />
+        <HowItWorks />
+        <Schedule />
       </main>
     </div>
   )

@@ -19,11 +19,12 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const generatedId = useId()
   const headingId = id ?? generatedId
-  const alignmentClass = align === 'center' ? 'items-center text-center' : 'items-start'
+  const alignmentClass =
+    align === 'center' ? 'mx-auto items-center text-center' : 'items-start'
   const textClass = dark ? 'text-light-on-night' : 'text-ink'
 
   return (
-    <div className={`flex flex-col gap-4 ${alignmentClass}`}>
+    <div className={`flex max-w-3xl flex-col gap-4 ${alignmentClass}`}>
       {eyebrow !== undefined ? (
         <p className={`${textClass} caption-3`}>{eyebrow}</p>
       ) : null}

@@ -634,6 +634,8 @@ export const workshopContent = {
   // Who it is for
   audience: {
     heading: audienceHeading,
+    builtForLabel: 'Built for',
+    notBuiltForLabel: 'Not built for',
     builtFor,
     notBuiltFor,
   },
@@ -663,6 +665,11 @@ export const workshopContent = {
     eyebrow: scheduleEyebrow,
     heading: scheduleHeading,
     intro: scheduleIntro,
+    labels: {
+      time: 'Time',
+      block: 'Block',
+      output: 'Output',
+    },
     agenda: agendaRows,
   },
 
