@@ -43,22 +43,21 @@ export function Accordion({ items, className }: AccordionProps) {
                 <span className="title-2 min-w-0 text-ink">{item.question}</span>
                 <Plus
                   aria-hidden="true"
-                  className={`size-6 shrink-0 text-ink transition-transform duration-300 ease-base ${
+                  className={`size-6 shrink-0 text-ink transition-transform duration-500 ease-base ${
                     isOpen ? 'rotate-45' : 'rotate-0'
                   }`}
                 />
               </button>
             </h3>
-            {isOpen ? (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                className="accordion-panel px-6 pb-6"
-              >
-                <p className="body-3 max-w-3xl text-ink">{item.answer}</p>
-              </div>
-            ) : null}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              hidden={!isOpen}
+              className="accordion-panel px-6 pb-6"
+            >
+              <p className="body-3 max-w-3xl text-ink">{item.answer}</p>
+            </div>
           </div>
         )
       })}

@@ -103,7 +103,7 @@ export function Nav({ onReserve }: NavProps) {
 
   return (
     <>
-      <header className="fixed top-4 left-1/2 z-50 -translate-x-1/2">
+      <header className="fixed top-4 left-1/2 z-50 w-max -translate-x-1/2">
         <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper/90 px-4 py-2 backdrop-blur-md">
           <div className="flex min-w-0 items-center gap-4">
             <a href="#top" className="title-3 text-ink">
@@ -144,18 +144,18 @@ export function Nav({ onReserve }: NavProps) {
               className="relative h-6 w-6 rounded-lg transition-colors duration-300 ease-base hover:bg-yellow/20 lg:hidden"
               aria-label={open ? labels.closeMenu : labels.openMenu}
               aria-expanded={open}
-              aria-controls={panelId}
+              aria-controls={open ? panelId : undefined}
               onClick={handleToggle}
             >
               <span
                 aria-hidden="true"
-                className={`absolute left-0 top-1/2 h-0.5 w-6 bg-ink transition-transform duration-300 ease-base ${
+                className={`absolute left-0 top-1/2 h-0.5 w-6 bg-ink transition-transform duration-500 ease-base ${
                   open ? '-translate-y-1/2 -rotate-45' : '-translate-y-2'
                 }`}
               />
               <span
                 aria-hidden="true"
-                className={`absolute left-0 top-1/2 h-0.5 w-6 bg-ink transition-transform duration-300 ease-base ${
+                className={`absolute left-0 top-1/2 h-0.5 w-6 bg-ink transition-transform duration-500 ease-base ${
                   open ? '-translate-y-1/2 rotate-45' : 'translate-y-2'
                 }`}
               />

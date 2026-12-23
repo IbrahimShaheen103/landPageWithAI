@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
 
+// Sections land 96px from the top when opened from the nav (scroll-mt-24) and the
+// fixed header sits above this line, so watch a band just below both. Tracking
+// the top half of the viewport instead lets the 96px tail of the previous section
+// win after a nav click, because the observer does not re-fire once both sections
+// are already intersecting.
+const ACTIVE_BAND_TOP = 112
+const ACTIVE_BAND_BOTTOM = '-70%'
+
 export function useActiveSection(ids: readonly string[]): string | null {
   const [active, setActive] = useState<string | null>(null)
 
@@ -26,21 +34,16 @@ export function useActiveSection(ids: readonly string[]): string | null {
         }
         const intersectingElements = elements.filter(({ id }) => intersectingIds.has(id))
         if (intersectingElements.length === 0) return
-        const pastNavLine = intersectingElements.filter(
-          ({ element }) => element.getBoundingClientRect().top <= 120,
-        )
-        const candidates = pastNavLine.length > 0 ? pastNavLine : intersectingElements
-        let chosen = candidates[0]
-        for (const entry of candidates) {
-          const top = entry.element.getBoundingClientRect().top
+        let chosen = intersectingElements[0]
+        for (const candidate of intersectingElements) {
+          const top = candidate.element.getBoundingClientRect().top
           const chosenTop = chosen.element.getBoundingClientRect().top
-          if (pastNavLine.length > 0 ? top > chosenTop : top < chosenTop) {
-            chosen = entry
-          }
+          // If a boundary sits inside the band, follow the lower section.
+          if (top > chosenTop) chosen = candidate
         }
         setActive(chosen.id)
       },
-      { rootMargin: '0px 0px -50% 0px' },
+      { rootMargin: `-${ACTIVE_BAND_TOP}px 0px ${ACTIVE_BAND_BOTTOM} 0px` },
     )
 
     elements.forEach(({ element }) => observer.observe(element))

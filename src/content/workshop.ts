@@ -169,15 +169,15 @@ export const taglineLine2 = 'Leave with a working prototype and a plan to ship i
 
 export const worksHeading = 'Three steps from workflow to working prototype.'
 
-export const step1Title = 'Bring one real workflow'
+export const step1Title = 'Bring one real workflow.'
 
 export const step1Body = 'Before Saturday, choose a workflow you own, gather two or three example inputs, and describe what a good result looks like. We send a one page prep sheet.'
 
-export const step2Title = 'Build it live'
+export const step2Title = 'Build it live.'
 
 export const step2Body = 'Guided sessions take you from a scoped feature to a working path to a simple interface. No coding required.'
 
-export const step3Title = 'Plan the ship'
+export const step3Title = 'Plan the ship.'
 
 export const step3Body = 'Test the prototype against real examples, list its failure modes, estimate running cost, and write the rollout plan your team can review.'
 

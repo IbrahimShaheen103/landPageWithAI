@@ -46,7 +46,6 @@ export function ReserveDialog({ onClose }: ReserveDialogProps) {
   const successHeadingRef = useRef<HTMLHeadingElement | null>(null)
 
   const uid = useId()
-  const titleId = `${uid}-title`
   const introId = `${uid}-intro`
   const consentId = `${uid}-consent`
   const consentErrorId = `${uid}-consent-error`
@@ -197,14 +196,12 @@ export function ReserveDialog({ onClose }: ReserveDialogProps) {
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
+        aria-label={dialog.accessibleName}
         aria-describedby={phase === 'success' ? successBodyId : introId}
         className="flex max-h-full w-full max-w-lg shrink-0 flex-col overflow-y-auto rounded-2xl border border-line bg-surface p-8"
       >
         <div className="flex shrink-0 items-start justify-between gap-4">
-          <h2 id={titleId} className="heading-4 text-ink">
-            {dialog.title}
-          </h2>
+          <h2 className="heading-4 text-ink">{dialog.title}</h2>
           <button
             type="button"
             onClick={onClose}

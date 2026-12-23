@@ -289,16 +289,15 @@
 
 /* Reservation dialog loading skeleton: opacity only, no transform. */
 .dialog-skeleton {
-  animation: dialog-skeleton-pulse 1200ms ease-in-out infinite;
+  animation: dialog-skeleton-pulse 1200ms var(--ease-base) infinite alternate;
 }
 
 @keyframes dialog-skeleton-pulse {
-  0%,
-  100% {
+  from {
     opacity: 1;
   }
 
-  50% {
+  to {
     opacity: 0.5;
   }
 }
