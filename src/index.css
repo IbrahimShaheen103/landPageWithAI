@@ -11,6 +11,9 @@
   --color-night: #181818;
   --color-light-on-night: #F7F2E6;
 
+  /* Hero headline and subheadline cap */
+  --container-hero: 680px;
+
   /* Manrope only */
   --font-*: initial;
   --font-sans: "Manrope Variable", sans-serif;
@@ -209,5 +212,50 @@
       transition-delay: 0ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Mobile menu link stagger: 60ms step, 220ms duration, rise 24px plus fade. */
+.menu-link {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 220ms var(--ease-base),
+    transform 220ms var(--ease-base);
+}
+
+.menu-link.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-link {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Build board panel entrance: fade plus 8px translate. */
+.build-board-panel {
+  animation: build-board-panel-enter 500ms var(--ease-base) both;
+}
+
+@keyframes build-board-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-board-panel {
+    animation: none !important;
   }
 }
