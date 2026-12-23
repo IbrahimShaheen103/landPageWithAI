@@ -11,24 +11,34 @@ export function useActiveSection(ids: readonly string[]): string | null {
     if (elements.length === 0) return
     if (typeof IntersectionObserver === 'undefined') return
 
+    const intersectingIds = new Set<string>()
     const observer = new IntersectionObserver(
       (observed) => {
-        const intersecting = observed.filter((entry) => entry.isIntersecting)
-        if (intersecting.length === 0) {
+        for (const entry of observed) {
+          const id = elements.find(({ element }) => element === entry.target)?.id
+          if (!id) continue
+          if (entry.isIntersecting) intersectingIds.add(id)
+          else intersectingIds.delete(id)
+        }
+        if (intersectingIds.size === 0) {
           setActive(null)
           return
         }
-        const intersectingElements = elements.filter(({ element }) =>
-          intersecting.some((entry) => entry.target === element),
-        )
+        const intersectingElements = elements.filter(({ id }) => intersectingIds.has(id))
         if (intersectingElements.length === 0) return
-        let topmost = intersectingElements[0]
-        for (const entry of intersectingElements) {
-          if (entry.element.getBoundingClientRect().top < topmost.element.getBoundingClientRect().top) {
-            topmost = entry
+        const pastNavLine = intersectingElements.filter(
+          ({ element }) => element.getBoundingClientRect().top <= 120,
+        )
+        const candidates = pastNavLine.length > 0 ? pastNavLine : intersectingElements
+        let chosen = candidates[0]
+        for (const entry of candidates) {
+          const top = entry.element.getBoundingClientRect().top
+          const chosenTop = chosen.element.getBoundingClientRect().top
+          if (pastNavLine.length > 0 ? top > chosenTop : top < chosenTop) {
+            chosen = entry
           }
         }
-        setActive(topmost.id)
+        setActive(chosen.id)
       },
       { rootMargin: '0px 0px -50% 0px' },
     )

@@ -16,7 +16,8 @@ export function BuildBoard() {
       return
     }
     event.preventDefault()
-    const currentIndex = content.tabs.findIndex((tab) => tab.id === activeTab)
+    const focusedIndex = tabButtonsRef.current.indexOf(event.currentTarget)
+    const currentIndex = focusedIndex >= 0 ? focusedIndex : content.tabs.findIndex((tab) => tab.id === activeTab)
     let nextIndex: number
     if (event.key === 'ArrowRight') {
       nextIndex = (currentIndex + 1) % content.tabs.length

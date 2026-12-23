@@ -221,7 +221,12 @@ export function ReserveDialog({ onClose }: ReserveDialogProps) {
             <span className="flex size-10 items-center justify-center rounded-lg bg-yellow">
               <CheckCircle aria-hidden="true" className="size-6 text-ink" />
             </span>
-            <h2 id={successHeadingId} tabIndex={-1} ref={successHeadingRef} className="heading-4 text-ink">
+            <h2
+              id={successHeadingId}
+              tabIndex={-1}
+              ref={successHeadingRef}
+              className="heading-4 text-ink focus:outline-hidden"
+            >
               {dialog.success.heading}
             </h2>
             <p id={successBodyId} className="body-3 text-muted">

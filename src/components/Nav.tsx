@@ -60,6 +60,8 @@ export function Nav({ onReserve }: NavProps) {
     if (!open) return
     const collectTabbables = (): HTMLElement[] => {
       const list: HTMLElement[] = []
+      const toggle = toggleRef.current
+      if (toggle && !panelRef.current?.contains(toggle)) list.push(toggle)
       if (panelRef.current) {
         list.push(
           ...Array.from(
@@ -69,8 +71,6 @@ export function Nav({ onReserve }: NavProps) {
           ),
         )
       }
-      const toggle = toggleRef.current
-      if (toggle && !panelRef.current?.contains(toggle)) list.push(toggle)
       return list
     }
 
@@ -103,7 +103,7 @@ export function Nav({ onReserve }: NavProps) {
 
   return (
     <>
-      <div className="fixed top-4 left-1/2 z-50 -translate-x-1/2">
+      <header className="fixed top-4 left-1/2 z-50 -translate-x-1/2">
         <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper/90 px-4 py-2 backdrop-blur-md">
           <div className="flex min-w-0 items-center gap-4">
             <a href="#top" className="title-3 text-ink">
@@ -111,7 +111,7 @@ export function Nav({ onReserve }: NavProps) {
             </a>
             <nav aria-label={labels.primaryNav} className="hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => {
-                const isActive = active === link.href
+                const isActive = active === link.href.slice(1)
                 return (
                   <a
                     key={link.href}
@@ -128,14 +128,15 @@ export function Nav({ onReserve }: NavProps) {
             </nav>
           </div>
           <div className="flex items-center gap-2">
-            <Button
-              size="sm"
-              variant="primary"
-              onClick={(event) => onReserve(event.currentTarget)}
-              className="hidden lg:inline-flex"
-            >
-              {workshopContent.primaryCTA}
-            </Button>
+            <div className="hidden lg:block">
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={(event) => onReserve(event.currentTarget)}
+              >
+                {workshopContent.primaryCTA}
+              </Button>
+            </div>
             <button
               ref={toggleRef}
               type="button"
@@ -161,7 +162,7 @@ export function Nav({ onReserve }: NavProps) {
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
       {open ? (
         <>
