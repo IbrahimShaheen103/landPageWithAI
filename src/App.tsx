@@ -6,6 +6,11 @@ import { Outcomes } from './components/Outcomes'
 import { TaglineReveal } from './components/TaglineReveal'
 import { HowItWorks } from './components/HowItWorks'
 import { Schedule } from './components/Schedule'
+import { Proof } from './components/Proof'
+import { Pricing } from './components/Pricing'
+import { Faq } from './components/Faq'
+import { FinalCta } from './components/FinalCta'
+import { Footer } from './components/Footer'
 import { interfaceLabels } from './content/workshop'
 
 function App() {
@@ -31,7 +36,12 @@ function App() {
         <TaglineReveal />
         <HowItWorks />
         <Schedule />
+        <Proof />
+        <Pricing onReserve={handleReserve} />
+        <Faq />
+        <FinalCta onReserve={handleReserve} />
       </main>
+      <Footer />
     </div>
   )
 }

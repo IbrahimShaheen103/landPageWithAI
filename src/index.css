@@ -198,6 +198,10 @@
     outline-offset: 2px;
   }
 
+  .on-dark :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -256,6 +260,29 @@
 
 @media (prefers-reduced-motion: reduce) {
   .build-board-panel {
+    animation: none !important;
+  }
+}
+
+/* Accordion answer entrance: fade plus 8px translate. */
+.accordion-panel {
+  animation: accordion-panel-enter 300ms var(--ease-base) both;
+}
+
+@keyframes accordion-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-panel {
     animation: none !important;
   }
 }

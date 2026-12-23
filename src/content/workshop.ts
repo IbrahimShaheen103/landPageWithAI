@@ -291,6 +291,10 @@ export const pricingCTA = 'Reserve a seat'
 
 // === FAQ ===
 
+export const faqEyebrow = 'FAQ'
+
+export const faqHeading = 'Questions before you reserve.'
+
 export const faq = [
   {
     question: 'Do I need to know how to code?',
@@ -698,6 +702,12 @@ export const workshopContent = {
     time: time,
     format,
     seats,
+    labels: {
+      date: 'Date',
+      time: 'Time',
+      format: 'Format',
+      seats: 'Seats',
+    },
     included: {
       heading: includedHeading,
       items: includedItems,
@@ -710,7 +720,11 @@ export const workshopContent = {
   },
 
   // FAQ
-  faq,
+  faqSection: {
+    eyebrow: faqEyebrow,
+    heading: faqHeading,
+    items: faq,
+  },
 
   // Final CTA
   finalCTA: {

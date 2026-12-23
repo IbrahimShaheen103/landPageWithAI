@@ -195,7 +195,7 @@ These strings are the source of truth for `src/content/workshop.ts`. Visible cop
 - **Eyebrow:** Next cohort
 - **Heading:** Reserve a seat for Saturday, February 13.
 - **Price:** $197
-- **Details:**
+- **Details (labels: Date, Time, Format, Seats):**
   - Date: Saturday, February 13, 2027
   - Time: 9:00 am to 5:30 pm Eastern
   - Format: Live online
@@ -211,6 +211,9 @@ These strings are the source of truth for `src/content/workshop.ts`. Visible cop
 - **CTA:** Reserve a seat
 
 ### FAQ
+
+- **Eyebrow:** FAQ
+- **Heading:** Questions before you reserve.
 
 1. **Do I need to know how to code?** No. You will build inside a guided AI builder and use ready templates. If you do code, optional stretch tasks are available.
 2. **What will I leave with?** A working prototype of one AI feature, a build brief, an evaluation checklist, a cost estimate, and a rollout plan you can review with your team.
