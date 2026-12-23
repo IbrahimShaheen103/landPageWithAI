@@ -3,7 +3,7 @@ import { workshopContent } from '../content/workshop'
 import { Button } from './ui/Button'
 
 export interface FinalCtaProps {
-  onReserve: () => void
+  onReserve: (trigger?: HTMLElement | null) => void
 }
 
 export function FinalCta({ onReserve }: FinalCtaProps) {
@@ -25,7 +25,7 @@ export function FinalCta({ onReserve }: FinalCtaProps) {
           {heading}
         </h2>
         <p className="body-2 max-w-3xl text-light-on-night">{supportLine}</p>
-        <Button variant="primary" onClick={onReserve}>
+        <Button variant="primary" onClick={(event) => onReserve(event.currentTarget)}>
           {cta}
           <ArrowRight aria-hidden="true" className="size-4" />
         </Button>

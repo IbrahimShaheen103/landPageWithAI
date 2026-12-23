@@ -13,7 +13,7 @@ import { Reveal } from './ui/Reveal'
 type IconComponent = ComponentType<{ 'aria-hidden'?: boolean | 'true'; className?: string }>
 
 export interface PricingProps {
-  onReserve: () => void
+  onReserve: (trigger?: HTMLElement | null) => void
 }
 
 export function Pricing({ onReserve }: PricingProps) {
@@ -59,7 +59,7 @@ export function Pricing({ onReserve }: PricingProps) {
               </dl>
 
               <div>
-                <Button variant="ink" onClick={onReserve}>
+                <Button variant="ink" onClick={(event) => onReserve(event.currentTarget)}>
                   {cta}
                 </Button>
               </div>

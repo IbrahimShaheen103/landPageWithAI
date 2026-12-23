@@ -7,7 +7,7 @@ const navLinks = workshopContent.footer.quickLinks.filter((link) => link.href.st
 const navSectionIds = navLinks.map((link) => link.href.slice(1))
 
 export interface NavProps {
-  onReserve: () => void
+  onReserve: (trigger?: HTMLElement | null) => void
 }
 
 export function Nav({ onReserve }: NavProps) {
@@ -19,6 +19,12 @@ export function Nav({ onReserve }: NavProps) {
   const active = useActiveSection(navSectionIds)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
   const panelRef = useRef<HTMLDivElement | null>(null)
+  const restoreFocusRef = useRef(true)
+
+  const handleToggle = () => {
+    restoreFocusRef.current = true
+    setOpen((prev) => !prev)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -33,7 +39,8 @@ export function Nav({ onReserve }: NavProps) {
     if (!open) return
     const toggle = toggleRef.current
     return () => {
-      toggle?.focus()
+      if (restoreFocusRef.current) toggle?.focus()
+      restoreFocusRef.current = true
     }
   }, [open])
 
@@ -124,7 +131,7 @@ export function Nav({ onReserve }: NavProps) {
             <Button
               size="sm"
               variant="primary"
-              onClick={onReserve}
+              onClick={(event) => onReserve(event.currentTarget)}
               className="hidden lg:inline-flex"
             >
               {workshopContent.primaryCTA}
@@ -137,7 +144,7 @@ export function Nav({ onReserve }: NavProps) {
               aria-label={open ? labels.closeMenu : labels.openMenu}
               aria-expanded={open}
               aria-controls={panelId}
-              onClick={() => setOpen((prev) => !prev)}
+              onClick={handleToggle}
             >
               <span
                 aria-hidden="true"
@@ -187,7 +194,8 @@ export function Nav({ onReserve }: NavProps) {
                   variant="primary"
                   className="w-full"
                   onClick={() => {
-                    onReserve()
+                    restoreFocusRef.current = false
+                    onReserve(toggleRef.current)
                     setOpen(false)
                   }}
                 >

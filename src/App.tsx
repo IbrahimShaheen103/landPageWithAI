@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { Gap } from './components/Gap'
@@ -11,13 +12,28 @@ import { Pricing } from './components/Pricing'
 import { Faq } from './components/Faq'
 import { FinalCta } from './components/FinalCta'
 import { Footer } from './components/Footer'
+import { ReserveDialog } from './components/ReserveDialog'
 import { interfaceLabels } from './content/workshop'
 
 function App() {
-  // Stage 6 wires the reservation dialog to this callback.
-  const handleReserve = () => {
-    // Demo stub for Stage 3.
+  const [reserveOpen, setReserveOpen] = useState(false)
+  const triggerRef = useRef<HTMLElement | null>(null)
+
+  const handleReserve = (trigger?: HTMLElement | null) => {
+    if (trigger) {
+      triggerRef.current = trigger
+    } else if (document.activeElement instanceof HTMLElement) {
+      triggerRef.current = document.activeElement
+    }
+    setReserveOpen(true)
   }
+
+  // Return focus to the exact CTA that opened the dialog once it closes.
+  useEffect(() => {
+    if (reserveOpen) return
+    const target = triggerRef.current
+    if (target && target.isConnected) target.focus()
+  }, [reserveOpen])
 
   return (
     <div id="top">
@@ -42,6 +58,7 @@ function App() {
         <FinalCta onReserve={handleReserve} />
       </main>
       <Footer />
+      {reserveOpen ? <ReserveDialog onClose={() => setReserveOpen(false)} /> : null}
     </div>
   )
 }

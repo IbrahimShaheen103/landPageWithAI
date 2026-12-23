@@ -3,7 +3,7 @@ import { Button } from './ui/Button'
 import { BuildBoard } from './BuildBoard'
 
 export interface HeroProps {
-  onReserve: () => void
+  onReserve: (trigger?: HTMLElement | null) => void
 }
 
 function initialsFromName(name: string): string {
@@ -41,7 +41,9 @@ export function Hero({ onReserve }: HeroProps) {
           </h1>
           <p className="max-w-hero title-2 text-ink">{workshopContent.subheadline}</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Button onClick={onReserve}>{workshopContent.primaryCTA}</Button>
+            <Button onClick={(event) => onReserve(event.currentTarget)}>
+              {workshopContent.primaryCTA}
+            </Button>
             <p className="body-5 text-ink">{workshopContent.microcopy}</p>
           </div>
           <article className="rounded-2xl border border-line bg-surface p-4">

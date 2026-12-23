@@ -759,6 +759,7 @@ export const workshopContent = {
     accessibleName: dialogAccessibleName,
     title: dialogTitle,
     intro: dialogIntro,
+    closeLabel: 'Close reservation dialog',
     fields: {
       fullName: fieldFullName,
       workEmail: fieldWorkEmail,
@@ -807,8 +808,8 @@ export const workshopContent = {
   },
   contactEmail: 'hello@shipSaturday.example',
   reserve: {
-    mode: 'demo' as const,
-    endpoint: null as null,
+    mode: 'demo' as 'demo' | 'live',
+    endpoint: null as string | null,
   },
   cancellationRiskMicrocopy:
     'Full refund up to 7 days before the workshop. After that, transfer the seat to a colleague or apply the fee to the next cohort.',
